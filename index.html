@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Autorickshaw Odyssey</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Teko:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+
+        <div id="startScreen" class="screen">
+            <div class="title-container">
+                <div class="tag">Frontend</div>
+                <h1 class="game-title">Autorickshaw<br>Odyssey</h1>
+                <p class="subtitle">A city that never repeats itself</p>
+                <div class="divider"></div>
+                <p class="description">
+                    Navigate through the chaos of Mumbai's streets.<br>
+                    Dodge traffic. Collect chai. Survive the monsoon.
+                </p>
+
+                <div class="icon-legend" aria-label="Game icons">
+                    <div class="icon-item">
+                        <svg viewBox="0 0 48 48" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="cupGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#ffffff"/>
+                                    <stop offset="100%" stop-color="#dfe9ff"/>
+                                </linearGradient>
+                            </defs>
+                            <rect x="6" y="6" width="36" height="36" rx="12" fill="#26465f"/>
+                            <polygon points="13,14 35,14 30,36 18,36" fill="url(#cupGrad)" stroke="#cfdcff" stroke-width="1.5"/>
+                            <polygon points="16,20 32,20 29,35 19,35" fill="#8B4B2B"/>
+                            <path d="M20 13 C17 9 20 6 18 2" stroke="#ffffff" stroke-opacity="0.8" stroke-width="1.8" fill="none"/>
+                            <path d="M28 13 C25 9 28 6 26 2" stroke="#ffffff" stroke-opacity="0.8" stroke-width="1.8" fill="none"/>
+                            <path d="M14 16 Q24 11 34 16" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.2" fill="none"/>
+                        </svg>
+                        <span>Chai</span>
+                    </div>
+                    <div class="icon-item">
+                        <svg viewBox="0 0 48 48" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="bunGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#f9ddb0"/>
+                                    <stop offset="100%" stop-color="#edbc7c"/>
+                                </linearGradient>
+                            </defs>
+                            <rect x="6" y="6" width="36" height="36" rx="12" fill="#2f5f3f"/>
+                            <ellipse cx="24" cy="17" rx="13" ry="7" fill="url(#bunGrad)"/>
+                            <rect x="11" y="17" width="26" height="9" rx="3" fill="#c78229"/>
+                            <rect x="14" y="18" width="20" height="3" rx="1.5" fill="#2f9257"/>
+                            <ellipse cx="24" cy="26" rx="13" ry="7" fill="url(#bunGrad)"/>
+                            <path d="M13 19 Q24 15 35 19" stroke="#ffffff" stroke-opacity="0.25" stroke-width="1.2" fill="none"/>
+                        </svg>
+                        <span>Vada Pav</span>
+                    </div>
+                    <div class="icon-item">
+                        <svg viewBox="0 0 48 48" aria-hidden="true">
+                            <rect x="6" y="6" width="36" height="36" rx="12" fill="#5b4f43"/>
+                            <rect x="9" y="20" width="21" height="12" rx="5.5" fill="#efe8d2"/>
+                            <ellipse cx="32.5" cy="22" rx="6.5" ry="5.5" fill="#efe8d2"/>
+                            <ellipse cx="18" cy="24" rx="4.2" ry="3.6" fill="#8B5A2D"/>
+                            <ellipse cx="25" cy="27" rx="3.5" ry="3" fill="#8B5A2D"/>
+                            <rect x="12" y="31" width="3" height="8" rx="1.5" fill="#5f5348"/>
+                            <rect x="19" y="31" width="3" height="8" rx="1.5" fill="#5f5348"/>
+                            <rect x="27" y="29" width="3" height="8" rx="1.5" fill="#5f5348"/>
+                            <polygon points="29,17 25,13 30,14" fill="#ffffff"/>
+                            <polygon points="36,17 40,13 35,14" fill="#ffffff"/>
+                            <ellipse cx="34.5" cy="21" rx="1.2" ry="1.2" fill="#2f2f2f"/>
+                            <rect x="29" y="24" width="5.5" height="2.5" rx="1.2" fill="#f0c4c4"/>
+                        </svg>
+                        <span>Cow</span>
+                    </div>
+                </div>
+
+                <button id="startBtn" class="btn-primary">
+                    <span>Begin Journey</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                    </svg>
+                </button>
+                <div class="controls-info">
+                    <div class="control-row"><kbd>&larr;</kbd><kbd>&rarr;</kbd> or <kbd>A</kbd><kbd>D</kbd> to steer</div>
+                    <div class="control-row"><kbd>&uarr;</kbd><kbd>&darr;</kbd> or <kbd>W</kbd><kbd>S</kbd> speed up / brake</div>
+                    <div class="control-row"><kbd>Space</kbd> use ability &middot; <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd><kbd>5</kbd><kbd>6</kbd> switch ability</div>
+                    <div class="control-row">Tip: Yellow warning means crossing hazard ahead</div>
+                    <div class="control-row">Brake first, then move to suggested safe lane</div>
+                    <div class="control-row">Touch: tap left/right side of screen</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="gameOverScreen" class="screen hidden">
+            <div class="gameover-container">
+                <h1 class="gameover-title">Journey Over</h1>
+                <div id="finalStats" class="stats-grid"></div>
+                <button id="restartBtn" class="btn-primary">
+                    <span>Try Again</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="abilityUnlockOverlay" class="hidden"></div>
+
+        <div id="touchControls" class="hidden" aria-label="Touch controls">
+            <button id="powerBtn" class="touch-btn" type="button">Use Power</button>
+            <button id="nextPowerBtn" class="touch-btn touch-btn-alt" type="button">Next Power</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

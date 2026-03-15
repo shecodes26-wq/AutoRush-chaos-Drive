@@ -1,0 +1,350 @@
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --yellow: #FFD700;
+    --yellow-dim: #b8960b;
+    --bg-dark: #0a0a12;
+    --cyan: #00e5ff;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg-dark);
+    font-family: 'Rajdhani', 'Segoe UI', system-ui, sans-serif;
+    color: #fff;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+#game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--bg-dark);
+}
+
+#gameCanvas {
+    display: block;
+    image-rendering: auto;
+}
+
+
+.screen {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    background: rgba(6, 6, 14, 0.92);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+.title-container {
+    text-align: center;
+    max-width: 420px;
+    padding: 20px;
+    animation: fadeSlideUp 0.6s ease-out;
+}
+
+@keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.tag {
+    display: inline-block;
+    padding: 3px 14px;
+    border: 1.5px solid var(--cyan);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 18px;
+}
+
+.game-title {
+    font-family: 'Teko', 'Impact', sans-serif;
+    font-size: clamp(48px, 10vw, 72px);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -1px;
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    font-size: 17px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 0.5px;
+    margin-bottom: 24px;
+}
+
+.divider {
+    width: 40px;
+    height: 3px;
+    background: var(--yellow);
+    border-radius: 2px;
+    margin: 0 auto 20px;
+}
+
+.description {
+    font-size: 15px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 32px;
+}
+
+.icon-legend {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: -10px auto 24px;
+}
+
+.icon-item {
+    position: relative;
+    width: 92px;
+    padding: 9px 8px 7px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.icon-item::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 7px;
+    right: 7px;
+    height: 10px;
+    border-radius: 12px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0));
+    pointer-events: none;
+}
+
+.icon-item svg {
+    width: 38px;
+    height: 38px;
+    display: block;
+    margin: 0 auto 4px;
+}
+
+.icon-item span {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 36px;
+    background: linear-gradient(135deg, var(--cyan), #00b8d4);
+    border: none;
+    border-radius: 30px;
+    color: #000;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.25s;
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.25);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgba(0, 229, 255, 0.4);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+
+.controls-info {
+    margin-top: 28px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.35);
+    line-height: 1.9;
+}
+
+.control-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+kbd {
+    display: inline-block;
+    padding: 1px 7px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+
+.gameover-container {
+    text-align: center;
+    max-width: 380px;
+    padding: 20px;
+    animation: fadeSlideUp 0.5s ease-out;
+}
+
+.gameover-title {
+    font-family: 'Teko', 'Impact', sans-serif;
+    font-size: clamp(40px, 8vw, 56px);
+    font-weight: 700;
+    color: #e74c3c;
+    margin-bottom: 24px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.stat {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+    padding: 12px 10px;
+    text-align: center;
+}
+
+.stat-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 4px;
+}
+
+.stat-value {
+    font-family: 'Teko', sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--yellow);
+}
+
+
+#abilityUnlockOverlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    pointer-events: none;
+}
+
+#abilityUnlockOverlay .unlock-text {
+    font-family: 'Teko', sans-serif;
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--yellow);
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+    animation: unlockPulse 2s ease-out forwards;
+}
+
+#touchControls {
+    position: absolute;
+    right: 14px;
+    bottom: 92px;
+    z-index: 12;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.touch-btn {
+    min-width: 118px;
+    height: 42px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 12px;
+    background: rgba(0, 229, 255, 0.16);
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.touch-btn:active {
+    transform: scale(0.97);
+}
+
+.touch-btn-alt {
+    background: rgba(255, 215, 0, 0.16);
+}
+
+@keyframes unlockPulse {
+    0%   { opacity: 0; transform: scale(0.8) translateY(20px); }
+    15%  { opacity: 1; transform: scale(1.05) translateY(0); }
+    70%  { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-30px); }
+}
+
+@media (max-width: 520px) {
+    .icon-legend {
+        gap: 8px;
+    }
+
+    .icon-item {
+        width: 82px;
+        padding: 7px 6px 6px;
+    }
+
+    .icon-item svg {
+        width: 34px;
+        height: 34px;
+    }
+
+    #touchControls {
+        right: 10px;
+        bottom: 84px;
+        gap: 6px;
+    }
+
+    .touch-btn {
+        min-width: 106px;
+        height: 40px;
+        font-size: 13px;
+    }
+}
